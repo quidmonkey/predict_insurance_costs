@@ -1,6 +1,6 @@
 # Predict Insurance Costs
 
-A linear regression model that predicts medical insurance charges based on personal health and demographic factors.
+This project creates a linear regression model that predicts medical insurance charges based on personal health and demographic factors. It uses [uv](https://github.com/astral-sh/uv) and Python, along with the scikit-learn and pandas libraries. A standard [pre-commit](https://pre-commit.com/) config is included, and all code is formatted and linted using [ruff](https://docs.astral.sh/ruff/). In addition, [VSCode settings](#vs-code-setup) are provided for a better DX (developer experience).
 
 ## Dataset
 
@@ -34,3 +34,26 @@ The script will:
 2. Train a linear regression model (80/20 train/test split)
 3. Print evaluation metrics (R², MAE, RMSE)
 4. Save the trained model to `billing_model.pkl`
+
+## VS Code Setup
+
+1. Install the [Ruff extension](https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff)
+
+2. Create `.vscode/settings.json`:
+
+```json
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+  "[python]": {
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll": "explicit",
+      "source.organizeImports": "explicit"
+    },
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+  "ruff.path": ["${workspaceFolder}/.venv/bin/ruff"]
+}
+```
+
+3. Select the Python interpreter: `Ctrl+Shift+P` → "Python: Select Interpreter" → `.venv/bin/python`
